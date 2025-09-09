@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Fase Bulan</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #000000;
+      color: rgb(255, 255, 255);
+      padding: 20px;
+    }
+    h1 {
+      margin-bottom:50px;
+    }
+    .moon {
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      margin: 70px auto;
+      background: yellow;
+      transition: background 0.5s, box-shadow 0.5s;
+    }
+    button {
+      margin: 5px;
+      padding: 12px 15px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      background: #ffee00;
+      font-size: 13px;
+    }
+    button:hover {
+      background: #ffcc00;
+    }
+  </style>
+</head>
+<body>
+  <h1>Fase Bulan</h1>
+  <div class="moon" id="moon"></div>
+  <div>
+    <button onclick="setPhase('baru')">Bulan Baru</button>
+    <button onclick="setPhase('sabitawal')">Sabit Awal</button>
+    <button onclick="setPhase('separuhawal')">Kuartal Pertama</button>
+    <button onclick="setPhase('cembungawal')">Cembung Awal</button>
+    <button onclick="setPhase('full')">Purnama</button>
+    <button onclick="setPhase('cembungakhir')">Cembung Tua</button>
+    <button onclick="setPhase('separuhakhir')">Kuartal Ketiga</button>
+    <button onclick="setPhase('sabitakhir')">Sabit Akhir</button>
+  </div>
+
+  <script>
+    function setPhase(phase) {
+      const moon = document.getElementById("moon");
+
+      if (phase === "baru") {
+        moon.style.background = "black";
+        moon.style.boxShadow = "none";
+      } else if (phase === "sabitawal") {
+        moon.style.background = "radial-gradient(circle at left, yellow 30%, black 31%)";
+        moon.style.boxShadow = "0 0 10px yellow";
+      } else if (phase === "separuhawal") {
+        moon.style.background = "linear-gradient(to right, yellow 50%, black 50%)";
+        moon.style.boxShadow = "0 0 15px yellow";
+      } else if (phase === "cembungawal") {
+        moon.style.background = "radial-gradient(circle at right, black 15%, yellow 16%)";
+        moon.style.boxShadow = "0 0 20px yellow";
+      } else if (phase === "full") {
+        moon.style.background = "yellow";
+        moon.style.boxShadow = "0 0 25px yellow";
+      } else if (phase === "cembungakhir") {
+        moon.style.background = "radial-gradient(circle at left, black 15%, yellow 16%)";
+        moon.style.boxShadow = "0 0 20px yellow";
+      } else if (phase === "separuhakhir") {
+        moon.style.background = "linear-gradient(to left, yellow 50%, black 50%)";
+        moon.style.boxShadow = "0 0 15px yellow";
+      } else if (phase === "sabitakhir") {
+        moon.style.background = "radial-gradient(circle at right, yellow 30%, black 31%)";
+        moon.style.boxShadow = "0 0 10px yellow";
+      }
+    }
+  </script>
+</body>
+</html>
